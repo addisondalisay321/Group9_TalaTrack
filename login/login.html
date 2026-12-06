@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | TalaTrack</title>
+    <link rel="stylesheet" href="../main.css" />
+    <link rel="stylesheet" href="login.css" />
+  </head>
+  <body class="login-page">
+    <main class="login-card">
+      <img
+        class="login-logo"
+        src="../talatech-logo.png"
+        alt="TalaTech Motorcycle Parts & Accessories"
+      />
+      <h1>Welcome To TalaTrack</h1>
+      <p class="sub">Sign in to manage your TalaTrack Account.</p>
+      <form id="login-form">
+        <div class="field">
+          <label for="username">Username</label
+          ><input
+            id="username"
+            autocomplete="username"
+            autocapitalize="off"
+            placeholder="Enter your username"
+            required
+          />
+        </div>
+        <div class="field">
+          <label for="password">Password</label
+          ><input
+            id="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Enter your password"
+            required
+          />
+        </div>
+        <p class="login-error" id="login-error"></p>
+        <button class="btn btn-primary">Sign In</button>
+      </form>
+    </main>
+    <script src="../app.js"></script>
+    <script src="login.js"></script>
+  </body>
+</html>

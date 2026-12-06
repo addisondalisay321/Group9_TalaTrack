@@ -1,0 +1,13 @@
+{
+  "name": "talatrack-backend",
+  "version": "2.0.0",
+  "description": "Simple Node.js + Express backend for the TalaTrack motorcycle shop system (MySQL database)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mysql2": "^3.11.5"
+  }
+}

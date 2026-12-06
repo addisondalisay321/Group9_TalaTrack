@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Repair Queues | TalaTrack</title>
+    <link rel="stylesheet" href="../main.css" />
+    <link rel="stylesheet" href="repair-queues.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <img
+            src="../talatech-logo.png"
+            alt="TalaTech Motorcycle Parts & Accessories"
+          /><small>TALATRACK: INVENTORY &amp; REPAIR SYSTEM</small>
+        </div>
+        <div class="nav-label">Main menu</div>
+        <nav>
+          <a class="nav-link" href="../dashboard/dashboard.html"
+            >Dashboard</a
+          >
+          <a class="nav-link" href="../products/products.html"
+            >Products</a
+          >
+          <a class="nav-link" href="../stock-management/stock-management.html"
+            >Stock Management</a
+          >
+          <a class="nav-link" href="../add-repair/add-repair.html"
+            >Add Repair</a
+          >
+          <a class="nav-link active" href="../repair-queues/repair-queues.html"
+            >Repair Queues</a
+          >
+          <a class="nav-link" href="../settings/settings.html"
+            >Settings</a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="user-mini">
+            Signed in as <strong id="signed-user"></strong>
+          </div>
+          <a
+            class="nav-link"
+            href="#"
+            onclick="
+              logout();
+              return false;
+            "
+            >Log out</a
+          >
+        </div>
+      </aside>
+      <main class="main-area">
+        <header class="topbar">
+          <h1>Repair Queues</h1>
+          <div class="topbar-right"><strong id="top-user"></strong>
+          </div>
+        </header>
+        <section class="page-content" id="page-content">
+          <div class="page-heading">
+            <div>
+              <h2>Repair Queues</h2>
+              <p>
+                Update the status using the dropdown. Released repairs can be
+                removed from this list; the repair record stays saved in Sales.
+              </p>
+            </div>
+            <a class="btn btn-primary" href="../add-repair/add-repair.html"
+              >+ Add Repair</a
+            >
+          </div>
+          <div class="toolbar">
+            <input
+              class="search-input"
+              id="queue-search"
+              placeholder="Search repair number, customer, motorcycle..."
+            /><select id="queue-filter" class="search-input">
+              <option value="All">All statuses</option>
+              <option>Pending</option>
+              <option>In Progress</option>
+              <option>Completed</option>
+              <option>Released</option>
+            </select>
+          </div>
+          <div class="card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Repair No.</th>
+                    <th>Customer</th>
+                    <th>Motorcycle</th>
+                    <th>Date</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Update Status</th>
+                    <th>Payment Method</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="queue-list"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-overlay" id="details-modal">
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="row-between modal-header">
+          <h3 id="modal-title">Repair Details</h3>
+          <button class="btn btn-light btn-small" id="modal-close" type="button">Close</button>
+        </div>
+        <div id="modal-body"></div>
+        <div class="field full modal-note-field">
+          <label for="modal-note">Add a note</label>
+          <textarea id="modal-note" rows="3" placeholder="Type a note about this repair (optional)"></textarea>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="modal-save-note" type="button">Save Note</button>
+          <button class="btn btn-light" id="modal-close-bottom" type="button">Close</button>
+        </div>
+      </div>
+    </div>
+    <script src="../app.js"></script>
+    <script src="repair-queues.js"></script>
+  </body>
+</html>

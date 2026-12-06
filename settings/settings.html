@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings | TalaTrack</title>
+    <link rel="stylesheet" href="../main.css" />
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <img
+            src="../talatech-logo.png"
+            alt="TalaTech Motorcycle Parts & Accessories"
+          /><small>TALATRACK: INVENTORY &amp; REPAIR SYSTEM</small>
+        </div>
+        <div class="nav-label">Main menu</div>
+        <nav>
+          <a class="nav-link" href="../dashboard/dashboard.html"
+            >Dashboard</a
+          >
+          <a class="nav-link" href="../products/products.html"
+            >Products</a
+          >
+          <a class="nav-link" href="../stock-management/stock-management.html"
+            >Stock Management</a
+          >
+          <a class="nav-link" href="../add-repair/add-repair.html"
+            >Add Repair</a
+          >
+          <a class="nav-link" href="../repair-queues/repair-queues.html"
+            >Repair Queues</a
+          >
+          <a class="nav-link active" href="../settings/settings.html"
+            >Settings</a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="user-mini">
+            Signed in as <strong id="signed-user"></strong>
+          </div>
+          <a
+            class="nav-link"
+            href="#"
+            onclick="
+              logout();
+              return false;
+            "
+            >Log out</a
+          >
+        </div>
+      </aside>
+      <main class="main-area">
+        <header class="topbar">
+          <h1>Settings</h1>
+          <div class="topbar-right"><strong id="top-user"></strong>
+          </div>
+        </header>
+        <section class="page-content" id="page-content">
+          <div class="page-heading">
+            <div>
+              <h2>Account Settings</h2>
+              <p>Update the username and password used to sign in.</p>
+            </div>
+          </div>
+          <div class="grid two-col">
+            <div class="card">
+              <h3>Change Login Details</h3>
+              <form id="settings-form">
+                <div class="field">
+                  <label>Current password</label
+                  ><input
+                    id="current-password"
+                    type="password"
+                    autocomplete="current-password"
+                    required
+                  />
+                </div>
+                <div class="field" style="margin-top: 12px">
+                  <label>New username</label
+                  ><input
+                    id="new-username"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    required
+                  />
+                </div>
+                <div class="field" style="margin-top: 12px">
+                  <label>New password</label
+                  ><input
+                    id="new-password"
+                    type="password"
+                    autocomplete="new-password"
+                    minlength="6"
+                    required
+                  />
+                </div>
+                <div class="field" style="margin-top: 12px">
+                  <label>Confirm new password</label
+                  ><input
+                    id="confirm-password"
+                    type="password"
+                    autocomplete="new-password"
+                    minlength="6"
+                    required
+                  />
+                </div>
+                <button class="btn btn-primary" style="margin-top: 16px">
+                  Update Account
+                </button>
+                <p id="settings-message" class="muted"></p>
+              </form>
+            </div>
+            <div class="card">
+              <h3>Reset Data</h3>
+              <p class="muted" style="font-size: 13px; line-height: 1.6">
+                Resets and clears all products, sales, repairs, and stock
+                movement history. TalaTrack: Inventory and Repair System will start with an empty product list and Repair Queues.
+              </p>
+              <button class="btn btn-danger" id="reset-data">
+                Reset Data
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="../app.js"></script>
+    <script src="settings.js"></script>
+  </body>
+</html>

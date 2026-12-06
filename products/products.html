@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products | TalaTrack</title>
+    <link rel="stylesheet" href="../main.css" />
+    <link rel="stylesheet" href="products.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <img
+            src="../talatech-logo.png"
+            alt="TalaTech Motorcycle Parts & Accessories"
+          /><small>TALATRACK: INVENTORY &amp; REPAIR SYSTEM</small>
+        </div>
+        <div class="nav-label">Main menu</div>
+        <nav>
+          <a class="nav-link" href="../dashboard/dashboard.html"
+            >Dashboard</a
+          >
+          <a class="nav-link active" href="../products/products.html"
+            >Products</a
+          >
+          <a class="nav-link" href="../stock-management/stock-management.html"
+            >Stock Management</a
+          >
+          <a class="nav-link" href="../add-repair/add-repair.html"
+            >Add Repair</a
+          >
+          <a class="nav-link" href="../repair-queues/repair-queues.html"
+            >Repair Queues</a
+          >
+          <a class="nav-link" href="../settings/settings.html"
+            >Settings</a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="user-mini">
+            Signed in as <strong id="signed-user"></strong>
+          </div>
+          <a
+            class="nav-link"
+            href="#"
+            onclick="
+              logout();
+              return false;
+            "
+            >Log out</a
+          >
+        </div>
+      </aside>
+      <main class="main-area">
+        <header class="topbar">
+          <h1>Products</h1>
+          <div class="topbar-right"><strong id="top-user"></strong>
+          </div>
+        </header>
+        <section class="page-content" id="page-content">
+          <div class="page-heading">
+            <div>
+              <h2>Product List</h2>
+              <p>Add and maintain the shop's parts and product records.</p>
+            </div>
+            <button class="btn btn-primary" id="add-product-btn">
+              + Add Product
+            </button>
+          </div>
+          <div class="card">
+            <div class="toolbar">
+              <input
+                class="search-input"
+                id="product-search"
+                placeholder="Search product or category..."
+              /><span class="muted" id="product-count"></span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Stock Status</th>
+                    <th>Minimum</th>
+                    <th>Maximum</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="product-list"></tbody>
+              </table>
+            </div>
+          </div>
+          <div
+            class="card"
+            id="product-form-card"
+            style="display: none; margin-top: 16px"
+          >
+            <h3 id="product-form-title">Add Product</h3>
+            <form id="product-form" class="form-grid">
+              <input type="hidden" id="product-id" />
+              <div class="field">
+                <label>Product name</label><input id="product-name" required />
+              </div>
+              <div class="field">
+                <label>Category</label
+                ><input
+                  id="product-category"
+                  required
+                  placeholder="e.g. Engine Parts"
+                />
+              </div>
+              <div class="field">
+                <label>Unit price (₱)</label
+                ><input
+                  id="product-price"
+                  type="number"
+                  min="0"
+                  step=".01"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label>Current stock</label
+                ><input id="product-stock" type="number" min="0" required />
+              </div>
+              <div class="field">
+                <label>Low-stock minimum</label
+                ><input
+                  id="product-minimum"
+                  type="number"
+                  min="0"
+                  value="5"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label>Overstock limit (0 = no limit)</label
+                ><input
+                  id="product-maximum"
+                  type="number"
+                  min="0"
+                  value="0"
+                  required
+                />
+              </div>
+              <div class="field full actions">
+                <button class="btn btn-primary">Save Product</button
+                ><button
+                  type="button"
+                  class="btn btn-light"
+                  id="cancel-product"
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="../app.js"></script>
+    <script src="products.js"></script>
+  </body>
+</html>

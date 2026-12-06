@@ -1,0 +1,40 @@
+.service-row .service-check {
+  accent-color: var(--red);
+  cursor: pointer;
+}
+.service-row input[readonly] {
+  background: #f7f7f7;
+  color: #555;
+}
+.part-row select {
+  min-width: 0;
+}
+@media (max-width: 700px) {
+  .service-row,
+  .part-row {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .service-row .field:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.service-row .service-check {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--red);
+  cursor: pointer;
+}
+.service-row .field:first-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+@media (max-width: 700px) {
+  .service-row {
+    grid-template-columns: 28px minmax(0, 1fr) 1fr 78px !important;
+  }
+  .service-row .field:first-child {
+    grid-column: auto !important;
+  }
+}

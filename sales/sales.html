@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sales | TalaTrack</title>
+    <link rel="stylesheet" href="../main.css" />
+    <link rel="stylesheet" href="sales.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <img
+            src="../talatech-logo.png"
+            alt="TalaTech Motorcycle Parts & Accessories"
+          /><small>TALATRACK: INVENTORY &amp; REPAIR SYSTEM</small>
+        </div>
+        <div class="nav-label">Main menu</div>
+        <nav>
+          <a class="nav-link" href="../dashboard/dashboard.html"
+            >Dashboard</a
+          >
+          <a class="nav-link" href="../products/products.html"
+            >Products</a
+          >
+          <a class="nav-link" href="../stock-management/stock-management.html"
+            >Stock Management</a
+          >
+          <a class="nav-link" href="../add-repair/add-repair.html"
+            >Add Repair</a
+          >
+          <a class="nav-link" href="../repair-queues/repair-queues.html"
+            >Repair Queues</a
+          >
+          <a class="nav-link" href="../settings/settings.html"
+            >Settings</a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="user-mini">
+            Signed in as <strong id="signed-user"></strong>
+          </div>
+          <a
+            class="nav-link"
+            href="#"
+            onclick="
+              logout();
+              return false;
+            "
+            >Log out</a
+          >
+        </div>
+      </aside>
+      <main class="main-area">
+        <header class="topbar">
+          <h1>Sales</h1>
+          <div class="topbar-right"><strong id="top-user"></strong>
+          </div>
+        </header>
+        <section class="page-content" id="page-content">
+          <div class="page-heading">
+            <div>
+              <h2>Sales & Repair Records</h2>
+              <p>
+                Product sales and repair jobs are displayed separately. No
+                manual sale form is needed here.
+              </p>
+            </div>
+          </div>
+          <div class="grid stats-grid" id="sales-stats"></div>
+          <div class="card" style="margin: 16px 0">
+            <div class="row-between">
+              <h3>Product Sales</h3>
+              <input class="search-input" type="date" id="sales-day" />
+            </div>
+            <p class="muted">
+              Products sold only. Parts consumed as part of a repair are not
+              counted as separate product sales.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date & Time</th>
+                    <th>Product</th>
+                    <th>Customer</th>
+                    <th>Quantity</th>
+                    <th>Unit Price</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody id="product-sales-list"></tbody>
+              </table>
+            </div>
+            <div class="total-line">
+              <span>Product Sales Total for Selected Day</span
+              ><span id="product-sales-total">₱0.00</span>
+            </div>
+          </div>
+          <div class="card" style="margin-bottom: 16px">
+            <div class="row-between">
+              <h3>Repairs Made</h3>
+              <span class="muted" id="repair-record-count"></span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Repair No.</th>
+                    <th>Customer</th>
+                    <th>Motorcycle</th>
+                    <th>Services</th>
+                    <th>Status</th>
+                    <th>Payment Method</th>
+                    <th>Repair Total</th>
+                  </tr>
+                </thead>
+                <tbody id="repairs-made-list"></tbody>
+              </table>
+            </div>
+            <div class="total-line">
+              <span>Repair Total for Selected Day</span
+              ><span id="repair-day-total">₱0.00</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Sales History – Products Sold</h3>
+            <div class="toolbar">
+              <input
+                class="search-input"
+                id="history-search"
+                placeholder="Search product or customer"
+              /><span class="muted" id="history-count"></span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date & Time</th>
+                    <th>Product</th>
+                    <th>Customer</th>
+                    <th>Quantity</th>
+                    <th>Unit Price</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody id="sales-history-list"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card" style="margin-top: 16px">
+            <h3>Repair History</h3>
+            <div class="toolbar">
+              <input
+                class="search-input"
+                id="repair-history-search"
+                placeholder="Search repair number, customer, motorcycle"
+              /><span class="muted" id="repair-history-count"></span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Repair No.</th>
+                    <th>Customer</th>
+                    <th>Motorcycle</th>
+                    <th>Status</th>
+                    <th>Payment Method</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody id="repair-history-list"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="../app.js"></script>
+    <script src="sales.js"></script>
+  </body>
+</html>

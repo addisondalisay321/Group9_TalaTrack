@@ -1,0 +1,103 @@
+.dashboard-overview-panels {
+  margin-top: 18px;
+}
+.dashboard-sales-section {
+  margin-top: 22px;
+}
+.dashboard-section-heading {
+  margin: 0 0 14px;
+}
+.dashboard-section-heading h2 {
+  margin: 0 0 5px;
+  font-size: 21px;
+}
+.dashboard-section-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.dashboard-report-card {
+  margin-top: 14px;
+  padding: 16px;
+}
+.dashboard-report-heading {
+  margin-bottom: 10px;
+}
+.dashboard-report-heading h3 {
+  margin: 0;
+}
+.dashboard-date-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin: 8px 0 12px;
+}
+.dashboard-date-row label {
+  flex: 0 0 auto;
+}
+.dashboard-date-row .search-input {
+  width: 210px;
+  max-width: 210px;
+}
+.dashboard-date-row label {
+  font-size: 13px;
+  color: #555;
+}
+.dashboard-date-row .search-input {
+  max-width: 250px;
+}
+
+.dashboard-filter-row {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 8px 0 12px;
+}
+.dashboard-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dashboard-filter-field label {
+  font-size: 13px;
+  color: #555;
+}
+.dashboard-filter-field .search-input {
+  width: 250px;
+  max-width: min(250px, 42vw);
+}
+
+.dashboard-report-card table {
+  min-width: 700px;
+}
+.dashboard-report-card th {
+  padding: 9px 8px;
+  font-size: 9px;
+}
+.dashboard-report-card td {
+  padding: 9px 8px;
+  font-size: 11px;
+}
+.dashboard-history-title {
+  margin: 18px 0 10px !important;
+}
+.dashboard-low-stock-row {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+.dashboard-low-stock-row:last-child {
+  border-bottom: 0;
+}
+@media (max-width: 700px) {
+  .dashboard-date-row {
+    align-items: center;
+    flex-direction: row;
+  }
+  .dashboard-date-row .search-input {
+    width: min(210px, 65vw);
+    max-width: 100%;
+  }
+}

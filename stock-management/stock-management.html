@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stock Management | TalaTrack</title>
+    <link rel="stylesheet" href="../main.css" />
+    <link rel="stylesheet" href="stock-management.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <img
+            src="../talatech-logo.png"
+            alt="TalaTech Motorcycle Parts & Accessories"
+          /><small>TALATRACK: INVENTORY &amp; REPAIR SYSTEM</small>
+        </div>
+        <div class="nav-label">Main menu</div>
+        <nav>
+          <a class="nav-link" href="../dashboard/dashboard.html"
+            >Dashboard</a
+          >
+          <a class="nav-link" href="../products/products.html"
+            >Products</a
+          >
+          <a
+            class="nav-link active"
+            href="../stock-management/stock-management.html"
+            >Stock Management</a
+          >
+          <a class="nav-link" href="../add-repair/add-repair.html"
+            >Add Repair</a
+          >
+          <a class="nav-link" href="../repair-queues/repair-queues.html"
+            >Repair Queues</a
+          >
+          <a class="nav-link" href="../settings/settings.html"
+            >Settings</a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="user-mini">
+            Signed in as <strong id="signed-user"></strong>
+          </div>
+          <a
+            class="nav-link"
+            href="#"
+            onclick="
+              logout();
+              return false;
+            "
+            >Log out</a
+          >
+        </div>
+      </aside>
+      <main class="main-area">
+        <header class="topbar">
+          <h1>Stock Management</h1>
+          <div class="topbar-right"><strong id="top-user"></strong>
+          </div>
+        </header>
+        <section class="page-content" id="page-content">
+          <div class="page-heading">
+            <div>
+              <h2>Stock Management</h2>
+              <p>Record stock received and products sold.</p>
+            </div>
+          </div>
+          <div class="grid stats-grid" id="stock-stats"></div>
+          <div class="card" style="margin-bottom: 16px">
+            <h3>Record Stock Movement</h3>
+            <form id="stock-form" class="form-grid">
+              <div class="field">
+                <label>Product</label
+                ><select id="stock-product" required></select>
+              </div>
+              <div class="field">
+                <label>Movement Type</label
+                ><select id="stock-type">
+                  <option value="in">IN</option>
+                  <option value="out">OUT</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Quantity</label
+                ><input id="stock-quantity" type="number" min="1" required />
+              </div>
+              <div class="field">
+                <label>Date</label
+                ><input
+                  class="search-input"
+                  id="stock-movement-date"
+                  type="date"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label>Reason <span class="muted">(optional)</span></label
+                ><input id="stock-reason" placeholder="e.g. New delivery" />
+              </div>
+              <div class="field">
+                <label
+                  >Customer Name <span class="muted">(optional)</span></label
+                ><input id="stock-customer" placeholder="Enter customer name" />
+              </div>
+              <div class="field full">
+                <button class="btn btn-primary">Save Movement</button>
+              </div>
+            </form>
+          </div>
+          <div class="card">
+            <h3>Stock Movement History</h3>
+            <div class="toolbar" style="flex-wrap: wrap">
+              <label
+                >Choose date
+                <input
+                  class="search-input"
+                  type="date"
+                  id="movement-date" /></label
+              ><label
+                >Choose month
+                <input
+                  class="search-input"
+                  type="month"
+                  id="movement-month" /></label
+              ><button
+                class="btn btn-light btn-small"
+                id="clear-movement-filters"
+                type="button"
+              >
+                Show All
+              </button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Product</th>
+                    <th>Type</th>
+                    <th>Quantity</th>
+                    <th>Customer</th>
+                    <th>Reason</th>
+                  </tr>
+                </thead>
+                <tbody id="movement-list"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="../app.js"></script>
+    <script src="stock-management.js"></script>
+  </body>
+</html>

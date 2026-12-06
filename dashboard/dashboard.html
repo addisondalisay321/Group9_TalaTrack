@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | TalaTrack</title>
+    <link rel="stylesheet" href="../main.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <img
+            src="../talatech-logo.png"
+            alt="TalaTech Motorcycle Parts & Accessories"
+          /><small>TALATRACK: INVENTORY &amp; REPAIR SYSTEM</small>
+        </div>
+        <div class="nav-label">Main menu</div>
+        <nav>
+          <a class="nav-link active" href="../dashboard/dashboard.html"
+            >Dashboard</a
+          >
+          <a class="nav-link" href="../products/products.html"
+            >Products</a
+          >
+          <a class="nav-link" href="../stock-management/stock-management.html"
+            >Stock Management</a
+          >
+          <a class="nav-link" href="../add-repair/add-repair.html"
+            >Add Repair</a
+          >
+          <a class="nav-link" href="../repair-queues/repair-queues.html"
+            >Repair Queues</a
+          >
+          <a class="nav-link" href="../settings/settings.html"
+            >Settings</a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="user-mini">
+            Signed in as <strong id="signed-user"></strong>
+          </div>
+          <a
+            class="nav-link"
+            href="#"
+            onclick="
+              logout();
+              return false;
+            "
+            >Log out</a
+          >
+        </div>
+      </aside>
+      <main class="main-area">
+        <header class="topbar">
+          <h1>Dashboard</h1>
+          <div class="topbar-right"><strong id="top-user"></strong>
+          </div>
+        </header>
+        <section class="page-content" id="page-content">
+          <div class="page-heading">
+            <div>
+              <h2>Shop Overview</h2>
+              <p>Quick view of your motorcycle shop activity.</p>
+            </div>
+            <a class="btn btn-primary" href="../add-repair/add-repair.html"
+              >+ Add Repair</a
+            >
+          </div>
+
+          <div class="grid stats-grid" id="overview-stats"></div>
+
+          <div class="grid two-col dashboard-overview-panels">
+            <div class="card">
+              <h3>Recent Repairs</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Repair No.</th>
+                      <th>Customer</th>
+                      <th>Motorcycle</th>
+                      <th>Status</th>
+                      <th>Payment Method</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-repairs"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Low Stock Products</h3>
+              <div id="low-stock-list"></div>
+              <h3 class="overstock-title">Overstock Products</h3>
+              <div id="overstock-list"></div>
+            </div>
+          </div>
+
+          <section class="dashboard-sales-section">
+            <div class="dashboard-section-heading">
+              <div>
+                <h2>Sales</h2>
+                <p>
+                  Product sales and released repair jobs, with daily records and
+                  complete history.
+                </p>
+              </div>
+            </div>
+            <div class="grid stats-grid" id="sales-summary-stats"></div>
+
+            <div class="card dashboard-report-card">
+              <div class="row-between dashboard-report-heading">
+                <h3>Products Sold</h3>
+              </div>
+              <div class="dashboard-filter-row">
+                <div class="dashboard-filter-field">
+                  <label for="product-sales-date">Date</label>
+                  <input class="search-input" type="date" id="product-sales-date" value="" />
+                </div>
+                <div class="dashboard-filter-field">
+                  <label for="product-sales-month">Select a month</label>
+                  <input class="search-input" type="month" id="product-sales-month" value="" />
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Date</th><th>Product</th><th>Quantity</th><th>Unit Price</th><th>Total</th><th>Customer</th></tr></thead>
+                  <tbody id="product-sales-day-list"></tbody>
+                </table>
+              </div>
+              <div class="total-line">
+                <span id="product-sales-total-label">Product Sales Total</span>
+                <span id="product-sales-day-total">₱0.00</span>
+              </div>
+            </div>
+
+            <div class="card dashboard-report-card">
+              <div class="row-between dashboard-report-heading">
+                <h3>Repairs Made (Released)</h3>
+              </div>
+              <div class="dashboard-filter-row">
+                <div class="dashboard-filter-field">
+                  <label for="repair-sales-date">Date</label>
+                  <input class="search-input" type="date" id="repair-sales-date" value="" />
+                </div>
+                <div class="dashboard-filter-field">
+                  <label for="repair-sales-month">Select a month</label>
+                  <input class="search-input" type="month" id="repair-sales-month" value="" />
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Repair Date</th><th>Repair No.</th><th>Customer</th><th>Motorcycle</th><th>Services</th><th>Status</th><th>Payment Method</th><th>Total</th></tr></thead>
+                  <tbody id="released-repairs-day-list"></tbody>
+                </table>
+              </div>
+              <div class="total-line">
+                <span id="repairs-sales-total-label">Repairs Total</span>
+                <span id="released-repairs-day-total">₱0.00</span>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+    <script src="../app.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>
